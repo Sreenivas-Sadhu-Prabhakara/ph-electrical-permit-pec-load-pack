@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>PH Electrical Permit &amp; PEC Load Pack · Open MSME</title>
+  <meta name="description" content="Build a PEC 2017 load schedule and panel-board schedule — conductor and breaker sizing, voltage drop — assemble the LGU electrical-permit document set, and track the signing engineer and approval status. Free, offline, for Philippine electricians.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="PH Electrical Permit & PEC Load Pack · Open MSME">
+  <meta property="og:description" content="PEC 2017 load schedule, conductor and breaker sizing, voltage drop, permit document set and approval tracking — offline, for Philippine electricians.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">PEC load pack</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Field service · Philippines</div>
+        <h1>PH Electrical Permit &amp; PEC Load Pack</h1>
+        <p class="lede">Build a <strong>PEC 2017</strong> load schedule and panel-board schedule — conductor and breaker sizing and voltage drop — assemble the LGU electrical-permit document set, and track the signing engineer and approval status. Everything stays on this device.</p>
+        <div class="who">
+          <span class="pill">Electricians &amp; electrical contractors</span>
+          <span class="pill reg" id="edition-pill">PEC Part 1, 2017 Edition</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" data-tab="panel" role="tab" aria-selected="true" type="button">Panel load schedule</button>
+        <button class="tab" data-tab="docs" role="tab" aria-selected="false" type="button">Permit document set</button>
+        <button class="tab" data-tab="status" role="tab" aria-selected="false" type="button">Approval tracker</button>
+      </div>
+
+      <div class="corrupt-notice" id="corrupt" hidden role="alert">
+        A saved pack on this device could not be read and was left untouched. Nothing was
+        overwritten. Export or clear it from another tab, or start a new pack below.
+      </div>
+
+      <!-- ============================ PANEL ============================ -->
+      <section class="panel-view" id="view-panel" role="tabpanel">
+        <div class="cols panelcols">
+          <section class="card">
+            <h2>Project &amp; system</h2>
+            <div class="row2">
+              <div class="field">
+                <label for="project">Project / client</label>
+                <div class="inp"><input type="text" id="project" placeholder="e.g. Dela Cruz residence, new service"></div>
+              </div>
+              <div class="field">
+                <label for="panelname">Panel board</label>
+                <div class="inp"><input type="text" id="panelname" placeholder="e.g. Main panel MP-1"></div>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="volts">System voltage <span class="hint">V</span></label>
+                <div class="inp"><input type="text" id="volts" inputmode="decimal" placeholder="230"></div>
+              </div>
+              <div class="field">
+                <label for="phase">Phase</label>
+                <select id="phase">
+                  <option value="1">1-phase (line-to-neutral)</option>
+                  <option value="3">3-phase (line-to-line)</option>
+                </select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="tempcol">Conductor temperature column</label>
+                <select id="tempcol">
+                  <option value="60">60&nbsp;°C</option>
+                  <option value="75">75&nbsp;°C</option>
+                  <option value="90">90&nbsp;°C</option>
+                </select>
+                <p class="microhint" id="temphint"></p>
+              </div>
+              <div class="field">
+                <label for="ambient">Ambient correction factor</label>
+                <div class="inp"><input type="text" id="ambient" inputmode="decimal" placeholder="1.0"></div>
+                <p class="microhint">1.0 = 30&nbsp;°C. Read the factor for your ambient from PEC Table 3.10.2(B)(2)(a).</p>
+              </div>
+            </div>
+            <div class="field checkline">
+              <label><input type="checkbox" id="main-cont"> Treat the feeder/main as a continuous load (size main at 125%)</label>
+            </div>
+          </section>
+
+          <section class="card verify-card">
+            <h2>Before you rely on this</h2>
+            <p class="small">Conductor ampacities, breaker ratings and voltage-drop limits in this
+              tool are <strong>seed values</strong> based on NEC 2017 (which PEC 2017 follows). They
+              are <strong>not</strong> a substitute for your copy of the code.</p>
+            <div class="field checkline">
+              <label><input type="checkbox" id="verified"> A licensed engineer has checked the ampacity table, breaker ratings and voltage-drop limits against PEC Part&nbsp;1, 2017.</label>
+            </div>
+            <p class="stamp" id="stamp" aria-live="polite"></p>
+            <details class="assumptions">
+              <summary>Edit the PEC reference tables</summary>
+              <p class="small">These feed every result. Edit a cell to match your verified copy; changes stay on this device. The 90&nbsp;°C column is for derating only — size terminals on the 60/75&nbsp;°C column unless the equipment is rated otherwise.</p>
+              <div class="tablewrap" tabindex="0" aria-label="Conductor ampacity table">
+                <table class="ref" id="cond-table"><thead><tr>
+                  <th>Size</th><th>mm²*</th><th class="num">60&nbsp;°C</th><th class="num">75&nbsp;°C</th><th class="num">90&nbsp;°C</th><th class="num">R Ω/km</th><th class="num">X Ω/km</th>
+                </tr></thead><tbody id="cond-body"></tbody></table>
+              </div>
+              <p class="microhint">*mm² is the approximate PH trade equivalent. Confirm sizes and ampacities against PEC Table&nbsp;3.10.1.16.</p>
+              <button class="btn ghost small" id="reset-tables" type="button">Restore seed tables</button>
+            </details>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="cardhead">
+            <h2>Circuits</h2>
+            <button class="btn primary small" id="add-circuit" type="button">+ Add circuit</button>
+          </div>
+          <p class="microhint">Each row sizes its own branch conductor and breaker and its voltage drop. Enter the connected load in VA. Leave the demand factor at 100% to size on the full load.</p>
+          <div id="circuits"></div>
+          <p class="empty" id="circuits-empty">No circuits yet. Add one to start the schedule.</p>
+        </section>
+
+        <section class="card">
+          <h2>Panel totals</h2>
+          <table class="breakdown">
+            <tbody>
+              <tr><td>Connected load</td><td class="num" id="t-connected">—</td></tr>
+              <tr><td>Demand load <span class="hint">after demand factors</span></td><td class="num" id="t-demand">—</td></tr>
+              <tr><td id="t-maincur-l">Main design current</td><td class="num" id="t-maincur">—</td></tr>
+              <tr class="total"><td>Main conductor</td><td class="num" id="t-maincond">—</td></tr>
+              <tr class="total"><td>Main breaker</td><td class="num" id="t-mainbrk">—</td></tr>
+            </tbody>
+          </table>
+          <p class="warnline" id="t-warn" hidden></p>
+          <div class="btnrow">
+            <button class="btn ghost" id="print" type="button">Print / Save PDF</button>
+            <button class="btn ghost" id="newpack" type="button">New pack (clear all)</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================ DOCS ============================ -->
+      <section class="panel-view" id="view-docs" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Signing engineer</h2>
+          <p class="microhint">The electrical plans and load schedule must be signed and sealed by a licensed Professional Electrical Engineer (PEE) or Registered Electrical Engineer (REE) under RA 7920. This tool records the details — it does not verify the licence.</p>
+          <div class="row2">
+            <div class="field"><label for="eng-name">Name</label><div class="inp"><input type="text" id="eng-name" placeholder="Engr. ..."></div></div>
+            <div class="field"><label for="eng-grade">Licence grade</label>
+              <select id="eng-grade">
+                <option value="">— select —</option>
+                <option value="PEE">PEE</option>
+                <option value="REE">REE</option>
+                <option value="RME">RME (within RME scope only)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="eng-prc">PRC licence no.</label><div class="inp"><input type="text" id="eng-prc"></div></div>
+            <div class="field"><label for="eng-ptr">PTR no.</label><div class="inp"><input type="text" id="eng-ptr"></div></div>
+          </div>
+          <div class="field"><label for="eng-valid">PRC validity</label><div class="inp"><input type="text" id="eng-valid" placeholder="e.g. 2027-06-30"></div></div>
+        </section>
+
+        <section class="card">
+          <div class="cardhead">
+            <h2>Document set</h2>
+            <span class="count" id="doc-count"></span>
+          </div>
+          <div class="note">This is a <strong>typical</strong> list of LGU electrical-permit requirements — it is not an official checklist and requirements vary by LGU. Confirm the exact set with your city/municipal building official before filing.</div>
+          <div id="doclist"></div>
+          <div class="addrow">
+            <div class="inp"><input type="text" id="doc-new" placeholder="Add a requirement your LGU asks for"></div>
+            <button class="btn ghost small" id="doc-add" type="button">Add</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================ STATUS ============================ -->
+      <section class="panel-view" id="view-status" role="tabpanel" hidden>
+        <section class="card">
+          <h2>Approval status</h2>
+          <p class="microhint">This is <strong>your own record</strong> of where the application stands — it is not confirmation from the LGU. Each entry is stamped with the time you add it and cannot be edited or deleted; add a new entry to correct one.</p>
+          <div class="field">
+            <label for="stage">Current stage</label>
+            <select id="stage"></select>
+          </div>
+          <div class="field">
+            <label for="status-note">Note <span class="hint">optional</span></label>
+            <div class="inp"><input type="text" id="status-note" placeholder="e.g. Submitted to Quezon City OBO, window 3"></div>
+          </div>
+          <div class="btnrow"><button class="btn primary" id="status-add" type="button">Record this stage</button></div>
+        </section>
+        <section class="card">
+          <h2>History</h2>
+          <div class="tablewrap" tabindex="0" aria-label="Status history">
+            <table class="breakdown" id="status-table"><thead><tr><th>Recorded</th><th>Stage</th><th>Note</th></tr></thead><tbody id="status-body"></tbody></table>
+          </div>
+          <p class="empty" id="status-empty">No entries yet.</p>
+        </section>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>The load pack sizes each branch the way the <strong>Philippine Electrical Code (PEC) Part&nbsp;1, 2017 Edition</strong> does. For every circuit it takes the connected load (VA), works out the design current — <code>VA ÷ V</code> for single-phase or <code>VA ÷ (√3 × V)</code> for three-phase — and applies the <strong>125% continuous-load factor</strong> where you mark the load continuous (PEC Art.&nbsp;2.10).</p>
+        <p><strong>Conductor:</strong> the smallest conductor whose ampacity, read from the temperature column you choose and multiplied by your ambient correction factor, carries the sizing current. <strong>Breaker:</strong> the smallest standard rating that serves the load, held down so it never exceeds the conductor's ampacity — capped at 15/20/30&nbsp;A for 14/12/10&nbsp;AWG small conductors, with the one "next standard size up" allowance the code permits. <strong>Voltage drop</strong> is <code>k × I × L × R</code> against your nominal voltage; the seed tables carry no reactance, so each drop figure is marked resistance-only and the real drop on long or large runs is higher.</p>
+        <p>The <strong>document set</strong> and <strong>approval tracker</strong> are your working records for the LGU permit. Nothing is sent anywhere — print the schedule, or save it as a PDF, to attach to your plans.</p>
+
+        <details class="assumptions">
+          <summary>Worked example (made-up numbers)</summary>
+          <p class="small">A 2300&nbsp;VA, 230&nbsp;V single-phase continuous lighting load: design current 10&nbsp;A, sizing current 12.5&nbsp;A → 14&nbsp;AWG (15&nbsp;A at 60&nbsp;°C), 15&nbsp;A breaker. Over a 50&nbsp;m run on 10&nbsp;AWG the resistance-only drop is about 6.55&nbsp;V (2.85%). These are illustrative — your real values will differ.</p>
+        </details>
+
+        <div class="note">An aid for preparing a submission — not a compliance certificate. A licensed electrical engineer must check and sign the final load schedule and plans. Confirm every rate, table and requirement against the current PEC and your LGU.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/pec-data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

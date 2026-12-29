@@ -1,0 +1,82 @@
+/* PH Electrical Permit & PEC Load Pack — layout on top of the shared kit. */
+
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin:22px 0 4px; border-bottom:1px solid var(--line); }
+.tab { font:inherit; font-size:.9rem; font-weight:600; cursor:pointer; padding:10px 14px;
+  border:1px solid transparent; border-bottom:none; background:none; color:var(--ink-3);
+  border-radius:9px 9px 0 0; }
+.tab:hover { color:var(--ink); }
+.tab[aria-selected=true] { color:var(--tool-text); background:var(--surface); border-color:var(--line);
+  border-bottom:1px solid var(--surface); margin-bottom:-1px; }
+
+.panel-view { padding-top:18px; }
+.panelcols { padding-top:0; }
+@media (min-width:860px){ .cols.panelcols { grid-template-columns:1fr 1fr; align-items:start; } }
+
+.cardhead { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
+.cardhead h2 { margin:0; }
+.btn.small, .seg button.small { font-size:.8rem; padding:7px 11px; }
+.count { font-family:var(--mono); font-size:.8rem; color:var(--ink-3); }
+
+.microhint { font-size:.78rem; color:var(--ink-3); margin:6px 0 0; }
+.small { font-size:.85rem; color:var(--ink-2); }
+.checkline label { display:flex; gap:9px; align-items:flex-start; font-weight:500; font-size:.88rem; color:var(--ink-2); cursor:pointer; }
+.checkline input { margin-top:3px; flex:0 0 auto; }
+select { width:100%; }
+
+.verify-card { border-top:3px solid var(--warn); }
+.stamp { font-family:var(--mono); font-size:.8rem; margin:12px 0 0; padding:8px 11px; border-radius:8px;
+  background:color-mix(in srgb,var(--warn) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--warn) 35%,var(--line)); color:var(--ink-2); }
+.stamp.verified { background:color-mix(in srgb,var(--ok) 12%,var(--surface)); border-color:color-mix(in srgb,var(--ok) 35%,var(--line)); }
+
+/* circuit cards — stack cleanly on a phone, no wide table to cut digits */
+.circuit { border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin:12px 0; background:var(--surface-2); }
+.circuit .cgrid { display:grid; grid-template-columns:1fr; gap:10px; }
+@media (min-width:560px){ .circuit .cgrid { grid-template-columns:1fr 1fr; } }
+@media (min-width:860px){ .circuit .cgrid { grid-template-columns:2fr 1fr 1fr 1fr; } }
+.circuit .field { margin:0; }
+.circuit .chead { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px; }
+.circuit .cnum { font-family:var(--mono); font-size:.78rem; color:var(--ink-3); }
+.circuit .cx { font:inherit; font-size:.85rem; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2); border-radius:7px; padding:4px 9px; }
+.circuit .cx:hover { color:var(--bad); border-color:var(--bad); }
+
+.cresult { margin-top:12px; padding-top:12px; border-top:1px dashed var(--line-2); display:grid; grid-template-columns:1fr; gap:8px; }
+@media (min-width:560px){ .cresult { grid-template-columns:repeat(4,1fr); } }
+.cresult .rc { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+.cresult .rc .rk { font-size:.72rem; color:var(--ink-3); display:block; }
+.cresult .rc .rv { font-family:var(--mono); font-size:1rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+.cresult .rc .rsub { font-size:.72rem; color:var(--ink-3); display:block; margin-top:2px; }
+.cresult .rc.bad { border-color:var(--bad); }
+.cresult .rc.bad .rv { color:var(--bad); }
+.cresult .rc.warn-rc { border-color:var(--warn); }
+.cresult .rc.ok-rc .rv { color:var(--ok); }
+.cresult .rerr { grid-column:1/-1; color:var(--bad); font-size:.85rem; font-weight:600; }
+.cflag { grid-column:1/-1; font-size:.76rem; color:var(--warn); }
+
+.draft-badge { display:inline-block; font-family:var(--mono); font-size:.68rem; font-weight:700; letter-spacing:.06em;
+  padding:2px 7px; border-radius:5px; background:var(--warn); color:#fff; margin-left:8px; vertical-align:middle; }
+.draft-badge.okstamp { background:var(--ok); }
+
+.tablewrap { overflow-x:auto; max-width:100%; margin:12px 0; -webkit-overflow-scrolling:touch; }
+table.ref { width:100%; border-collapse:collapse; font-size:.82rem; min-width:460px; }
+table.ref th, table.ref td { border:1px solid var(--line); padding:5px 7px; text-align:left; }
+table.ref td.num, table.ref th.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+table.ref td[contenteditable] { background:var(--surface); cursor:text; }
+table.ref td[contenteditable]:focus { outline:2px solid var(--tool); outline-offset:-2px; }
+
+.doc { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+.doc .dlabel { flex:1 1 180px; font-size:.9rem; color:var(--ink); }
+.doc .dchecks { display:flex; gap:14px; flex-wrap:wrap; }
+.doc .dchecks label { font-size:.8rem; color:var(--ink-2); display:flex; gap:6px; align-items:center; cursor:pointer; }
+.doc .drm { font:inherit; font-size:.78rem; cursor:pointer; border:none; background:none; color:var(--ink-3); text-decoration:underline; }
+.doc .drm:hover { color:var(--bad); }
+
+.addrow { display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap; }
+.addrow .inp { flex:1 1 200px; }
+.empty { color:var(--ink-3); font-size:.88rem; font-style:italic; }
+.warnline { color:var(--warn); font-size:.85rem; font-weight:600; margin:10px 0 0; }
+.corrupt-notice { background:color-mix(in srgb,var(--bad) 10%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line));
+  border-radius:8px; padding:12px 14px; margin:14px 0; font-size:.86rem; color:var(--ink); }
+
+@media print {
+  .tabs, .cardhead .btn, .addrow, .circuit .cx, #reset-tables, .assumptions summary { display:none; }
+}
