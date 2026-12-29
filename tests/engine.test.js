@@ -121,3 +121,22 @@ test("conductor table is ordered by ascending ampacity (smallest-first pick)", (
     assert.ok(D.CONDUCTORS[i].amp[60] >= D.CONDUCTORS[i - 1].amp[60]);
   }
 });
+// Seed ampacities must match the source the data file and README cite (NEC 2017
+// Table 310.16, copper). A wrong seed that looks authoritative can undersize a
+// conductor on the 90 C column — worse than an empty cell (build-brief trap #6).
+// 1 AWG@90 C was seeded as 150 A (the superseded 1996 NEC value); NEC 2017 is 145 A.
+test("seed ampacities match NEC 2017 Table 310.16 copper 60/75/90 C", () => {
+  const nec2017 = {
+    "14 AWG": [15, 20, 25], "12 AWG": [20, 25, 30], "10 AWG": [30, 35, 40],
+    "8 AWG": [40, 50, 55], "6 AWG": [55, 65, 75], "4 AWG": [70, 85, 95],
+    "3 AWG": [85, 100, 110], "2 AWG": [95, 115, 130], "1 AWG": [110, 130, 145],
+    "1/0 AWG": [125, 150, 170], "2/0 AWG": [145, 175, 195], "3/0 AWG": [165, 200, 225],
+    "4/0 AWG": [195, 230, 260], "250 kcmil": [215, 255, 290], "300 kcmil": [240, 285, 320],
+    "350 kcmil": [260, 310, 350], "400 kcmil": [280, 335, 380], "500 kcmil": [320, 380, 430]
+  };
+  for (const c of D.CONDUCTORS) {
+    const want = nec2017[c.size];
+    assert.ok(want, `unexpected conductor size ${c.size}`);
+    assert.deepEqual([c.amp[60], c.amp[75], c.amp[90]], want, `ampacity for ${c.size}`);
+  }
+});
